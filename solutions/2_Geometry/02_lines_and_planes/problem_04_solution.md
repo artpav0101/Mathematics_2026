@@ -1,29 +1,42 @@
-# Exercise 4. Dot Product and Perpendicularity
+# Exercise 4. Plane Through Three Points
 
 ## Question
 
-For $`u=(1,2,-1)`$ and $`v=(2,-1,3)`$ compute $`u\cdot v`$ and determine whether the vectors are perpendicular. Then find $`a`$ so that $`w=(2,-1,a)`$ is perpendicular to $`u`$, and check the result.
+Find the equation of the plane through
+
+```math
+A=(1,0,0),\quad B=(0,1,0),\quad C=(0,0,1).
+```
+
+First construct two vectors lying in the plane, and then use the cross product. Check the resulting equation on all three points.
 
 ## Solution
 
-**Mechanism:** two nonzero vectors are perpendicular if and only if their dot product is $`0`$.
+**Two vectors in the plane:**
 
 ```math
-u\cdot v=1\cdot2+2\cdot(-1)+(-1)\cdot3=2-2-3=-3\neq0
+\overrightarrow{AB}=(-1,1,0),\qquad \overrightarrow{AC}=(-1,0,1).
 ```
 
-So $`u`$ and $`v`$ are **not** perpendicular (the negative sign also says the angle is obtuse).
+They are not parallel, so they span the plane.
 
-**Finding $`a`$.** Require $`u\cdot w=0`$:
+**Normal vector (cross product):**
 
 ```math
-u\cdot w=1\cdot2+2\cdot(-1)+(-1)\cdot a=2-2-a=-a=0\ \Rightarrow\ a=0
+n=\overrightarrow{AB}\times\overrightarrow{AC}
+=\big(1\cdot1-0\cdot0,\ 0\cdot(-1)-(-1)\cdot1,\ (-1)\cdot0-1\cdot(-1)\big)=(1,1,1).
 ```
 
-**Check:** for $`w=(2,-1,0)`$,
+**Equation.** Using the point $`A`$: $`1\cdot(x-1)+y+z=0`$, so
 
 ```math
-u\cdot w=2-2+0=0 \checkmark
+x+y+z=1.
 ```
 
-**Answer:** $`u\cdot v=-3`$ (not perpendicular); $`a=0`$.
+**Check.**
+
+```math
+A:\ 1+0+0=1\ \checkmark,\qquad B:\ 0+1+0=1\ \checkmark,\qquad C:\ 0+0+1=1\ \checkmark
+```
+
+**Answer:** $`x+y+z=1`$.
