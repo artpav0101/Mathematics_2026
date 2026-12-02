@@ -1,30 +1,36 @@
-# Exercise 2. Distance as the Length of a Vector
+# Exercise 2. A Line in Space
 
 ## Question
 
-The points are $`A=(1,2,3)`$ and $`B=(4,-2,6)`$.
+Given
 
-1. Construct $`\overrightarrow{AB}`$.
-2. Compute its length.
-3. Compute the distance between the points using the coordinate formula.
-4. Explain why both calculations give the same result.
+```math
+L:(x,y,z)=(2,-1,3)+t(1,2,-2).
+```
+
+State a point on the line and its direction vector, check whether $`P=(4,3,-1)`$ lies on $`L`$, and find the point corresponding to $`t=-1`$.
 
 ## Solution
 
-**1. The vector.** $`\overrightarrow{AB}=B-A=(4-1,\,-2-2,\,6-3)=(3,-4,3)`$.
+**Reading the equation.** The form is "point + $`t\cdot`$ direction", so a point on $`L`$ is $`(2,-1,3)`$ (for $`t=0`$) and a direction vector is $`v=(1,2,-2)`$.
 
-**2. Its length.**
-
-```math
-\|\overrightarrow{AB}\|=\sqrt{3^2+(-4)^2+3^2}=\sqrt{9+16+9}=\sqrt{34}
-```
-
-**3. Coordinate formula.**
+**Does $`P=(4,3,-1)`$ lie on $`L`$?** We need one value of $`t`$ that satisfies all three coordinates:
 
 ```math
-d(A,B)=\sqrt{(4-1)^2+(-2-2)^2+(6-3)^2}=\sqrt{9+16+9}=\sqrt{34}
+\begin{cases}
+2+t=4\\
+-1+2t=3\\
+3-2t=-1
+\end{cases}
+\ \Longrightarrow\ t=2,\quad t=2,\quad t=2.
 ```
 
-**4. Why they agree.** The coordinates of $`\overrightarrow{AB}`$ are exactly the coordinate differences $`x_B-x_A,\ y_B-y_A,\ z_B-z_A`$. The distance formula squares and sums these same differences, so it *is* the length formula applied to $`\overrightarrow{AB}`$. Geometrically, the segment $`AB`$ is a representative of the vector $`\overrightarrow{AB}`$, so its length is the distance.
+All three equations give the same $`t=2`$, so $`P\in L`$.
 
-**Answer:** $`\overrightarrow{AB}=(3,-4,3)`$ and $`d(A,B)=\sqrt{34}\approx 5.83`$.
+**The point for $`t=-1`$:**
+
+```math
+(2,-1,3)-(1,2,-2)=(1,-3,5).
+```
+
+**Answer:** point $`(2,-1,3)`$, direction $`(1,2,-2)`$; $`P`$ lies on $`L`$ (at $`t=2`$); for $`t=-1`$ the point is $`(1,-3,5)`$.
