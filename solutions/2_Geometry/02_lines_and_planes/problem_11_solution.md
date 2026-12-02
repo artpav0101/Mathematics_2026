@@ -1,45 +1,46 @@
-# Exercise 11. Decomposition into Parallel and Perpendicular Components
+# Exercise 11. Plane Containing a Line and a Point
 
 ## Question
 
-Decompose $`u=(3,4)`$ into components parallel and perpendicular to $`v=(1,2)`$. Check
+Find the equation of the plane containing
 
 ```math
-u=u_{\parallel}+u_{\perp},\qquad u_{\perp}\cdot v=0.
+(x,y,z)=(1,0,2)+t(1,1,-1)
 ```
 
-Explain why these are two independent checks of correctness.
+and the point $`P=(0,2,1)`$. Check that both the entire line and the point lie in the plane you obtain.
 
 ## Solution
 
-**Parallel component (projection):**
+**Two independent directions in the plane.** Let $`A=(1,0,2)`$ be the base point of the line.
 
 ```math
-u\cdot v=3+8=11,\qquad v\cdot v=1+4=5
+v=(1,1,-1),\qquad \overrightarrow{AP}=(0-1,\,2-0,\,1-2)=(-1,2,-1).
 ```
+
+They are not proportional, so they span a unique plane (and $`P`$ is not on the line).
+
+**Normal vector:**
 
 ```math
-u_\parallel=\frac{11}{5}(1,2)=\left(\tfrac{11}{5},\tfrac{22}{5}\right)
+n=v\times\overrightarrow{AP}
+=\big(1\cdot(-1)-(-1)\cdot2,\ (-1)(-1)-1\cdot(-1),\ 1\cdot2-1\cdot(-1)\big)=(1,2,3).
 ```
 
-**Perpendicular component:**
+**Equation** (through $`A`$):
 
 ```math
-u_\perp=u-u_\parallel=\left(3-\tfrac{11}{5},\ 4-\tfrac{22}{5}\right)=\left(\tfrac45,-\tfrac25\right)
+(x-1)+2y+3(z-2)=0\ \Longrightarrow\ x+2y+3z=7.
 ```
 
-**Check 1 (sum):**
+**Check of the point $`P`$:** $`0+4+3=7`$ $`\checkmark`$.
+
+**Check of the whole line.** A general point is $`(1+t,\ t,\ 2-t)`$:
 
 ```math
-u_\parallel+u_\perp=\left(\tfrac{11}{5}+\tfrac45,\ \tfrac{22}{5}-\tfrac25\right)=(3,4)=u \checkmark
+(1+t)+2t+3(2-t)=1+t+2t+6-3t=7\quad\text{for all }t\ \checkmark
 ```
 
-**Check 2 (perpendicularity):**
+(Equivalently, $`v\cdot n=1+2-3=0`$ and $`A`$ is in the plane.)
 
-```math
-u_\perp\cdot v=\tfrac45\cdot1+\left(-\tfrac25\right)\cdot2=\tfrac45-\tfrac45=0 \checkmark
-```
-
-**Why the checks are independent:** $`u_\perp`$ was *defined* as $`u-u_\parallel`$, so check 1 is guaranteed by construction and only detects an arithmetic slip in the final addition. Check 2 tests a different property, namely that $`u_\parallel`$ really is the correct projection. If the projection coefficient were wrong, the sum would still equal $`u`$, but $`u_\perp\cdot v`$ would not be $`0`$. Only the pair of conditions determines the decomposition uniquely.
-
-**Answer:** $`u_\parallel=\left(\tfrac{11}{5},\tfrac{22}{5}\right)`$, $`u_\perp=\left(\tfrac45,-\tfrac25\right)`$.
+**Answer:** $`x+2y+3z=7`$.
