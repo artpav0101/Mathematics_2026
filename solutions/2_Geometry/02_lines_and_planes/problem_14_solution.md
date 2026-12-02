@@ -1,39 +1,36 @@
-# Exercise 14. Closest Point on a Line
+# Exercise 14. Contrast: Intersection and Parallelism
 
 ## Question
 
-Given a point $`P=(4,1)`$ and a line through the origin with direction $`v=(1,2)`$. Using projection, find the closest point on the line, the distance from $`P`$ to the line, and verify that the appropriate vector is perpendicular to the direction of the line.
+From the point $`P=(0,0,1)`$, two lines are drawn with direction vectors
+
+```math
+v_1=(2,1,-1),\qquad v_2=(2,1,0).
+```
+
+For each line, analyze its position relative to the plane $`z=0`$.
+
+For the line that intersects the plane, find the intersection point. For the other line, explain how you can recognize parallelism without solving an equation.
 
 ## Solution
 
-**Mechanism:** the closest point $`Q`$ on the line is the foot of the perpendicular from $`P`$, i.e. the projection of $`\overrightarrow{OP}`$ onto $`v`$.
+**Normal of the plane $`z=0`$:** $`n=(0,0,1)`$.
+
+**Test via the dot product.**
 
 ```math
-P\cdot v=4+2=6,\qquad v\cdot v=1+4=5
+v_1\cdot n=-1\neq0,\qquad v_2\cdot n=0.
 ```
+
+- $`v_1\cdot n\ne0`$: line 1 crosses the plane in exactly one point.
+- $`v_2\cdot n=0`$: line 2 is parallel to the plane or lies in it.
+
+**Line 1:** $`(x,y,z)=(2t,\ t,\ 1-t)`$. The condition $`z=0`$ gives $`t=1`$, so the intersection point is
 
 ```math
-Q=\frac{6}{5}(1,2)=\left(\tfrac65,\tfrac{12}{5}\right)
+(2,\ 1,\ 0).
 ```
 
-**Perpendicular vector:**
+**Line 2:** it keeps the height $`z=1`$ throughout (the third coordinate of $`v_2`$ is $`0`$), so it never reaches $`z=0`$. Recognizing it without solving anything: $`v_2\cdot n=0`$ means the line never moves toward or away from the plane, and the starting point $`P`$ is not in the plane ($`z=1\ne0`$), so the line is parallel to the plane and has no common point with it. Its distance from the plane is $`1`$.
 
-```math
-\overrightarrow{QP}=P-Q=\left(4-\tfrac65,\ 1-\tfrac{12}{5}\right)=\left(\tfrac{14}{5},-\tfrac75\right)
-```
-
-**Check:**
-
-```math
-\overrightarrow{QP}\cdot v=\tfrac{14}{5}-\tfrac{14}{5}=0 \checkmark
-```
-
-**Distance:**
-
-```math
-d=\|\overrightarrow{QP}\|=\sqrt{\tfrac{196}{25}+\tfrac{49}{25}}=\sqrt{\tfrac{245}{25}}=\frac{7\sqrt5}{5}=\frac{7}{\sqrt5}\approx3.13
-```
-
-**Why $`Q`$ is the closest:** for any other point $`X`$ on the line, $`\overrightarrow{QX}\perp\overrightarrow{QP}`$, so by Pythagoras $`\|PX\|^2=\|PQ\|^2+\|QX\|^2>\|PQ\|^2`$.
-
-**Answer:** closest point $`\left(\tfrac65,\tfrac{12}{5}\right)`$, distance $`\dfrac{7\sqrt5}{5}`$.
+**Answer:** line 1 meets the plane at $`(2,1,0)`$; line 2 is parallel to the plane (at distance $`1`$) and does not meet it.
