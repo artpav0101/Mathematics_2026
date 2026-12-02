@@ -1,55 +1,35 @@
-# Exercise 15. Comparing Directions Using the Cosine of the Angle
+# Exercise 15. Complete Classification of a Line Relative to a Plane
 
 ## Question
 
-Given
+Let
 
 ```math
-a=(1,2,1),\qquad b=(2,4,2),\qquad c=(2,0,3).
+L:p+tv,\qquad \Pi:n\cdot x=d.
 ```
 
-For each pair, compute
-
-```math
-\frac{u\cdot v}{\|u\|\,\|v\|}.
-```
-
-Order the pairs by increasing angle between the vectors. Explain why for $`a`$ and $`b`$ the value is $`1`$ even though the vectors have different lengths.
+State the conditions distinguishing the three cases: one intersection point, parallel with no common points, and the line contained in the plane. Then illustrate each case with your own simple numerical example.
 
 ## Solution
 
-**Lengths:**
+**Mechanism.** Substitute $`x=p+tv`$ into the plane equation:
 
 ```math
-\|a\|=\sqrt{1+4+1}=\sqrt6,\qquad \|b\|=\sqrt{4+16+4}=2\sqrt6,\qquad \|c\|=\sqrt{4+0+9}=\sqrt{13}
+n\cdot(p+tv)=d\ \Longleftrightarrow\ (n\cdot v)\,t=d-n\cdot p.
 ```
 
-**Pair $`(a,b)`$:**
+This is a linear equation in $`t`$, and the three cases correspond to its three possible behaviors.
 
-```math
-a\cdot b=2+8+2=12,\qquad \cos\theta=\frac{12}{\sqrt6\cdot2\sqrt6}=\frac{12}{12}=1\ \Rightarrow\ \theta=0^\circ
-```
+| Case | Condition | Solutions for $`t`$ | Result |
+|------|-----------|---------------------|--------|
+| 1 | $`n\cdot v\ne0`$ | exactly one, $`t=\dfrac{d-n\cdot p}{n\cdot v}`$ | one intersection point |
+| 2 | $`n\cdot v=0`$ and $`n\cdot p\ne d`$ | none ($`0=\text{nonzero}`$) | parallel, no common points |
+| 3 | $`n\cdot v=0`$ and $`n\cdot p=d`$ | all $`t`$ ($`0=0`$) | line contained in the plane |
 
-**Pair $`(a,c)`$:**
+**Examples.** Take the plane $`\Pi: z=0`$, i.e. $`n=(0,0,1)`$, $`d=0`$.
 
-```math
-a\cdot c=2+0+3=5,\qquad \cos\theta=\frac{5}{\sqrt6\sqrt{13}}=\frac{5}{\sqrt{78}}\approx0.566\ \Rightarrow\ \theta\approx55.5^\circ
-```
+1. **One point:** $`p=(0,0,1)`$, $`v=(1,0,-1)`$. Then $`n\cdot v=-1\ne0`$ and $`t=\dfrac{0-1}{-1}=1`$, so the point is $`(1,0,0)`$.
+2. **Parallel:** $`p=(0,0,1)`$, $`v=(1,0,0)`$. Then $`n\cdot v=0`$ and $`n\cdot p=1\ne0`$, so the line stays at height $`1`$ and never meets the plane.
+3. **Contained:** $`p=(0,0,0)`$, $`v=(1,1,0)`$. Then $`n\cdot v=0`$ and $`n\cdot p=0=d`$, so every point $`(t,t,0)`$ lies in the plane.
 
-**Pair $`(b,c)`$:**
-
-```math
-b\cdot c=4+0+6=10,\qquad \cos\theta=\frac{10}{2\sqrt6\sqrt{13}}=\frac{5}{\sqrt{78}}\approx0.566\ \Rightarrow\ \theta\approx55.5^\circ
-```
-
-**Ordering by increasing angle** (larger cosine means smaller angle on $`[0^\circ,180^\circ]`$):
-
-```math
-(a,b)\ (0^\circ)\ <\ (a,c)=(b,c)\ (\approx55.5^\circ)
-```
-
-The pairs $`(a,c)`$ and $`(b,c)`$ tie.
-
-**Why the value is $`1`$ for $`a,b`$:** $`b=2a`$, so they have the same direction and orientation. Dividing by $`\|u\|\,\|v\|`$ removes the lengths, so the quotient depends only on direction. The same reason explains why $`(a,c)`$ and $`(b,c)`$ give identical cosines: $`b`$ is just a longer copy of $`a`$.
-
-**Answer:** $`\cos(a,b)=1`$, $`\cos(a,c)=\cos(b,c)=\dfrac{5}{\sqrt{78}}`$; order: $`(a,b)<(a,c)=(b,c)`$.
+**Geometric meaning.** $`n\cdot v`$ tells whether the line moves through the plane (the direction has a component along the normal). If it does not, the position of any one point decides between "beside the plane" and "in the plane".
