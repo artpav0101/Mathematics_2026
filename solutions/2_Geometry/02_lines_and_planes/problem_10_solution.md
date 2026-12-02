@@ -1,31 +1,39 @@
-# Exercise 10. Triangle Area from Vectors
+# Exercise 10. Projection of a Point onto a Plane
 
 ## Question
 
-The points $`A=(0,0,0)`$, $`B=(2,1,0)`$, and $`C=(1,3,2)`$ form a triangle. Construct $`\overrightarrow{AB}`$ and $`\overrightarrow{AC}`$, compute the area of the parallelogram using the cross product, and then find the area of the triangle. Explain the factor $`\frac12`$.
+Find the orthogonal projection of $`P=(2,1,3)`$ onto the plane $`x+y+z=3`$, and then find the reflection of $`P`$ across this plane. Check that the midpoint of the segment joining the point and its reflection lies on the plane.
 
 ## Solution
 
-**Vectors:** $`\overrightarrow{AB}=(2,1,0)`$, $`\overrightarrow{AC}=(1,3,2)`$.
-
-**Cross product:**
+**Normal and offset.** $`n=(1,1,1)`$, $`\|n\|^2=3`$. For $`P`$:
 
 ```math
-\overrightarrow{AB}\times\overrightarrow{AC}=(1\cdot2-0\cdot3,\ 0\cdot1-2\cdot2,\ 2\cdot3-1\cdot1)=(2,-4,5)
+n\cdot P=2+1+3=6,\qquad 6-3=3.
 ```
 
-**Parallelogram area:**
+**Projection.** Move $`P`$ along $`-n`$ until the plane is reached. The step is $`\dfrac{n\cdot P-3}{\|n\|^2}=\dfrac33=1`$:
 
 ```math
-\left\|\overrightarrow{AB}\times\overrightarrow{AC}\right\|=\sqrt{4+16+25}=\sqrt{45}=3\sqrt5
+P'=P-1\cdot n=(2,1,3)-(1,1,1)=(1,0,2).
 ```
 
-**Triangle area:**
+**Check that $`P'`$ is on the plane:** $`1+0+2=3`$ $`\checkmark`$. Also $`\overrightarrow{P'P}=(1,1,1)`$ is parallel to $`n`$, so the segment is perpendicular to the plane.
+
+**Distance:** $`\|\overrightarrow{P'P}\|=\sqrt3`$ (matches $`\dfrac{|6-3|}{\sqrt3}=\sqrt3`$).
+
+**Reflection.** Go twice as far:
 
 ```math
-\text{Area}=\tfrac12\cdot3\sqrt5=\frac{3\sqrt5}{2}\approx3.35
+P''=P-2n=(2,1,3)-(2,2,2)=(0,-1,1).
 ```
 
-**Why the factor $`\tfrac12`$:** $`\|u\times v\|=\|u\|\,\|v\|\sin\theta`$ is the area of the parallelogram spanned by $`u,v`$. The diagonal from $`B`$ to $`C`$ cuts that parallelogram into two congruent triangles, one of which is $`ABC`$, so the triangle has half the area.
+**Check of the midpoint:**
 
-**Answer:** parallelogram area $`3\sqrt5`$, triangle area $`\dfrac{3\sqrt5}{2}`$.
+```math
+\frac{P+P''}{2}=\frac{(2,1,3)+(0,-1,1)}{2}=(1,0,2)=P',
+```
+
+and $`1+0+2=3`$ $`\checkmark`$, so the midpoint lies in the plane. Also $`\overrightarrow{PP''}=(-2,-2,-2)\parallel n`$, so the segment is perpendicular to the plane, as a reflection requires.
+
+**Answer:** projection $`(1,0,2)`$; reflection $`(0,-1,1)`$.
