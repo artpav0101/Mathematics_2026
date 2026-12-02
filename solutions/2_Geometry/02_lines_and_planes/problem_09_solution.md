@@ -1,37 +1,34 @@
-# Exercise 9. Cross Product as a Perpendicular Direction
+# Exercise 9. Distances
 
 ## Question
 
-For $`u=(1,2,0)`$ and $`v=(0,1,3)`$ compute $`u\times v`$. Use dot products to check perpendicularity to both vectors, compute $`v\times u`$, and compare the results.
+Compute:
+
+1. the distance from $`P=(2,3)`$ to the line $`3x+4y-10=0`$,
+2. the distance from $`Q=(2,-1,3)`$ to the plane $`2x-2y+z-4=0`$.
+
+Compare the two formulas and explain their common connection with the normal direction.
 
 ## Solution
 
-**Mechanism:**
+**1. Point to line in the plane.** The normal is $`n=(3,4)`$, $`\|n\|=5`$.
 
 ```math
-u\times v=(u_2v_3-u_3v_2,\ u_3v_1-u_1v_3,\ u_1v_2-u_2v_1)
+d=\frac{|3\cdot2+4\cdot3-10|}{\sqrt{3^2+4^2}}=\frac{|8|}{5}=\frac85.
 ```
+
+**2. Point to plane in space.** The normal is $`n=(2,-2,1)`$, $`\|n\|=\sqrt{4+4+1}=3`$.
 
 ```math
-u\times v=(2\cdot3-0\cdot1,\ 0\cdot0-1\cdot3,\ 1\cdot1-2\cdot0)=(6,-3,1)
+d=\frac{|2\cdot2-2\cdot(-1)+3-4|}{\sqrt{2^2+(-2)^2+1^2}}=\frac{|4+2+3-4|}{3}=\frac53.
 ```
 
-**Check of perpendicularity:**
+**Common idea.** Both formulas have the form
 
 ```math
-(u\times v)\cdot u=6\cdot1+(-3)\cdot2+1\cdot0=0 \checkmark
+d=\frac{|n\cdot P-c|}{\|n\|}
 ```
 
-```math
-(u\times v)\cdot v=6\cdot0+(-3)\cdot1+1\cdot3=0 \checkmark
-```
+for the line/plane $`n\cdot X=c`$. The numerator is the "signed excess" of $`P`$ relative to the line or plane, and dividing by $`\|n\|`$ converts it to a length. Geometrically, the shortest path from $`P`$ to the line or plane runs along the normal direction, so the distance equals the length of the projection of $`\overrightarrow{P_0P}`$ (with $`P_0`$ any point of the line or plane) onto $`n`$. The formula does not change when passing from $`\mathbb R^2`$ to $`\mathbb R^3`$; only the number of coordinates does.
 
-**Reversed order:**
-
-```math
-v\times u=(1\cdot0-3\cdot2,\ 3\cdot1-0\cdot0,\ 0\cdot2-1\cdot1)=(-6,3,-1)=-(u\times v)
-```
-
-**Comparison:** the two results have the same length but opposite orientation, i.e. $`v\times u=-\,u\times v`$ (anticommutativity). Both are perpendicular to the plane spanned by $`u`$ and $`v`$; swapping the order flips the direction given by the right-hand rule.
-
-**Answer:** $`u\times v=(6,-3,1)`$, $`v\times u=(-6,3,-1)`$.
+**Answer:** $`\dfrac85`$ and $`\dfrac53`$.
