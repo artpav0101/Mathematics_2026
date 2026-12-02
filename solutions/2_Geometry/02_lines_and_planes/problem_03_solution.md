@@ -1,29 +1,27 @@
-# Exercise 3. Vector Normalization
+# Exercise 3. Plane Through a Point with a Given Normal Vector
 
 ## Question
 
-For $`v=(3,4)`$ find a unit vector $`e`$ with the same direction and orientation. Check that $`\|e\|=1`$, reconstruct $`v`$ in the form $`v=\|v\|e`$, and explain what changes during normalization and what remains unchanged.
+Find the equation of the plane through $`P=(1,-2,3)`$ and perpendicular to $`n=(2,1,-1)`$. Check the result by substituting the point $`P`$ and explain the role of the normal vector.
 
 ## Solution
 
-**Mechanism:** divide a nonzero vector by its length, $`e=\dfrac{v}{\|v\|}`$.
+**Mechanism.** A point $`X=(x,y,z)`$ lies in the plane exactly when $`\overrightarrow{PX}\perp n`$, i.e. $`n\cdot(X-P)=0`$:
 
 ```math
-\|v\|=\sqrt{3^2+4^2}=5,\qquad e=\frac{1}{5}(3,4)=\left(\tfrac35,\tfrac45\right)
+2(x-1)+1\cdot(y+2)-1\cdot(z-3)=0
 ```
-
-**Check of length:**
 
 ```math
-\|e\|=\sqrt{\tfrac{9}{25}+\tfrac{16}{25}}=\sqrt{1}=1 \checkmark
+2x-2+y+2-z+3=0\ \Longrightarrow\ 2x+y-z=-3.
 ```
 
-**Reconstruction:**
+**Check.** Substituting $`P`$:
 
 ```math
-\|v\|\,e=5\left(\tfrac35,\tfrac45\right)=(3,4)=v \checkmark
+2\cdot1+(-2)-3=-3\ \checkmark
 ```
 
-**What changes / what stays:** normalization divides by the *positive* number $`5`$, so the length changes (from $`5`$ to $`1`$), while the direction and orientation are unchanged. The vector is only rescaled along the same ray. Thus $`v`$ splits into a length ($`\|v\|`$) and a direction ($`e`$).
+**Role of the normal vector.** $`n`$ is perpendicular to every vector lying in the plane, so it fixes the plane's orientation. Its coordinates are the coefficients of $`x,y,z`$ in the equation, and the point $`P`$ only fixes where the plane sits (it determines the constant on the right-hand side).
 
-**Answer:** $`e=\left(\tfrac35,\tfrac45\right)`$.
+**Answer:** $`2x+y-z+3=0`$.
