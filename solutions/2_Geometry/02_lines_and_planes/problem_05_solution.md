@@ -1,27 +1,47 @@
-# Exercise 5. Angle Between Vectors
+# Exercise 5. Relative Position of Two Lines
 
 ## Question
 
-Given $`u=(1,1,0)`$ and $`v=(1,0,1)`$:
+Analyze the position of
 
-1. Use the sign of $`u\cdot v`$ to predict the type of angle.
-2. Compute the angle.
-3. Compare the result with the prediction.
+```math
+L_1:(x,y,z)=(1,1,0)+t(1,2,1),
+```
+
+```math
+L_2:(x,y,z)=(2,0,1)+s(0,1,-1).
+```
+
+If they intersect, give the intersection point. If not, determine whether they are parallel or skew. Justify the classification.
 
 ## Solution
 
-**1. Prediction.** $`u\cdot v=1\cdot1+1\cdot0+0\cdot1=1>0`$. A positive dot product means $`\cos\theta>0`$, so the angle is **acute** ($`0^\circ<\theta<90^\circ`$).
+**Step 1: are they parallel?** The directions $`v_1=(1,2,1)`$ and $`v_2=(0,1,-1)`$ are not proportional (the first coordinate of $`v_2`$ is $`0`$, that of $`v_1`$ is not). So the lines are not parallel.
 
-**2. Computation.** Use $`\cos\theta=\dfrac{u\cdot v}{\|u\|\,\|v\|}`$.
+**Step 2: do they intersect?** Set the points equal:
 
 ```math
-\|u\|=\sqrt{1+1+0}=\sqrt2,\qquad \|v\|=\sqrt{1+0+1}=\sqrt2
+\begin{cases}
+1+t=2\\
+1+2t=s\\
+t=1-s
+\end{cases}
+```
+
+The first equation gives $`t=1`$. The second gives $`s=3`$. The third then requires $`t=1-3=-2`$, but $`t=1`$. This is a contradiction, so there is no intersection.
+
+**Independent check (triple product).** Let $`w`$ be the vector between the base points:
+
+```math
+w=(2,0,1)-(1,1,0)=(1,-1,1),\qquad v_1\times v_2=(-3,1,1),
 ```
 
 ```math
-\cos\theta=\frac{1}{\sqrt2\cdot\sqrt2}=\frac12\ \Rightarrow\ \theta=\arccos\tfrac12=60^\circ=\frac{\pi}{3}
+w\cdot(v_1\times v_2)=-3-1+1=-3\neq0.
 ```
 
-**3. Comparison.** $`60^\circ`$ is acute, consistent with the prediction from the positive sign.
+A nonzero value means $`w,v_1,v_2`$ do not lie in a common plane, so the lines are not coplanar.
 
-**Answer:** $`\theta=60^\circ`$.
+**Conclusion.** The lines are not parallel and do not intersect, so they are **skew**. (Two lines in space either lie in one plane, and then they intersect or are parallel, or they are skew.)
+
+**Answer:** skew lines.
