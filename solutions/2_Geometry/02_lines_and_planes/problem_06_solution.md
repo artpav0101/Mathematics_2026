@@ -1,43 +1,33 @@
-# Exercise 6. Projection and Perpendicular Component
+# Exercise 6. Angle Between Planes
 
 ## Question
 
-Find the projection of $`u=(4,2)`$ onto the direction $`v=(1,1)`$. Then compute
+Given
 
 ```math
-r=u-\mathrm{proj}_v\,u
+\Pi_1:x+y+z=1,\qquad \Pi_2:x-y=2.
 ```
 
-and verify that $`r\cdot v=0`$. Explain this result geometrically.
+First use the normal vectors to decide whether the planes are parallel. If not, compute the angle between them and explain why the normal vectors alone are enough for this calculation.
 
 ## Solution
 
-**Mechanism:**
+**Normal vectors** (read off from the coefficients):
 
 ```math
-\mathrm{proj}_v\,u=\frac{u\cdot v}{v\cdot v}\,v
+n_1=(1,1,1),\qquad n_2=(1,-1,0).
 ```
+
+**Parallel?** Planes are parallel exactly when their normals are proportional. Here $`n_1`$ and $`n_2`$ are not proportional, so the planes are **not parallel** and they intersect in a line.
+
+**Angle.**
 
 ```math
-u\cdot v=4+2=6,\qquad v\cdot v=1+1=2
+n_1\cdot n_2=1-1+0=0
 ```
 
-```math
-\mathrm{proj}_v\,u=\frac{6}{2}(1,1)=(3,3)
-```
+so $`\cos\theta=0`$ and $`\theta=90^\circ`$. The planes are perpendicular.
 
-**Perpendicular component:**
+**Why normals suffice.** The angle between two planes equals the angle between their normals (or its supplement, and one takes the acute or right one). Rotating a plane rotates its normal by the same amount, so the normals carry all the information about orientation. The positions of the planes (the constants $`1`$ and $`2`$) do not affect the angle.
 
-```math
-r=u-\mathrm{proj}_v\,u=(4,2)-(3,3)=(1,-1)
-```
-
-**Check:**
-
-```math
-r\cdot v=1\cdot1+(-1)\cdot1=0 \checkmark
-```
-
-**Geometric meaning:** $`(3,3)`$ is the "shadow" of $`u`$ on the line spanned by $`v`$ (the foot of the perpendicular dropped from the tip of $`u`$). The vector $`r`$ is the segment joining that foot to the tip of $`u`$, so it must be perpendicular to the line. Hence $`u=(3,3)+(1,-1)`$ is a decomposition into a part parallel to $`v`$ and a part perpendicular to $`v`$.
-
-**Answer:** $`\mathrm{proj}_v\,u=(3,3)`$, $`r=(1,-1)`$.
+**Answer:** the planes are not parallel; the angle between them is $`90^\circ`$.
