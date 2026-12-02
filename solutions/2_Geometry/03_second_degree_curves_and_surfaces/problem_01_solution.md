@@ -34,7 +34,7 @@ For each one, identify the most important features and make a sketch. Explain wh
 
 **Sketches:**
 
-![Sketches of the four curves](images/1.png)
+![Sketches of the four curves](1.png)
 
 **What identifies the type.**
 
