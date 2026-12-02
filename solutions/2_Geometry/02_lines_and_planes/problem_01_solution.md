@@ -1,37 +1,35 @@
-# Exercise 1. Vector Operations and Their Meaning
+# Exercise 1. Line Through Two Points
 
 ## Question
 
-For $`u=(2,-1,3)`$ and $`v=(-1,4,2)`$ compute
-
-```math
-u+v,\qquad u-v,\qquad 3u-2v.
-```
-
-Then verify that $`(u+v)-v=u`$, and explain geometrically what adding two vectors means.
+Find the equation of the line through $`A=(1,2)`$ and $`B=(4,-1)`$ in parametric and general form. Identify a direction vector and an example of a normal vector. Check that both points satisfy the equation you obtain.
 
 ## Solution
 
-**Mechanism:** vectors in $`\mathbb R^3`$ are added, subtracted and scaled coordinate by coordinate.
+**Direction vector.** The line is spanned by
 
 ```math
-u+v=(2-1,\,-1+4,\,3+2)=(1,3,5)
+\overrightarrow{AB}=B-A=(3,-3)\ \parallel\ (1,-1).
 ```
+
+**Parametric form** ("point + direction"):
 
 ```math
-u-v=(2+1,\,-1-4,\,3-2)=(3,-5,1)
+(x,y)=(1,2)+t\,(3,-3),\qquad t\in\mathbb R.
 ```
+
+**Normal vector.** A normal must be perpendicular to the direction $`(1,-1)`$. Swapping coordinates and changing one sign gives $`n=(1,1)`$, and indeed $`(1,1)\cdot(1,-1)=0`$.
+
+**General form.** The line consists of the points $`X`$ with $`n\cdot(X-A)=0`$:
 
 ```math
-3u-2v=(6,-3,9)-(-2,8,4)=(8,-11,5)
+1\cdot(x-1)+1\cdot(y-2)=0\ \Longrightarrow\ x+y=3.
 ```
 
-**Check:**
+**Check.**
 
 ```math
-(u+v)-v=(1+1,\,3-4,\,5-2)=(2,-1,3)=u \checkmark
+A:\ 1+2=3\ \checkmark,\qquad B:\ 4+(-1)=3\ \checkmark
 ```
 
-**Geometric meaning:** place the tail of $`v`$ at the head of $`u`$. The vector from the tail of $`u`$ to the head of $`v`$ is $`u+v`$ (triangle rule). Equivalently, $`u+v`$ is the diagonal of the parallelogram spanned by $`u`$ and $`v`$ drawn from a common origin. Subtracting $`v`$ afterwards undoes the step along $`v`$, which returns $`u`$.
-
-**Answer:** $`u+v=(1,3,5)`$, $`u-v=(3,-5,1)`$, $`3u-2v=(8,-11,5)`$.
+**Answer:** $`(x,y)=(1,2)+t(3,-3)`$, equivalently $`x+y-3=0`$; direction vector $`(3,-3)`$ (or $`(1,-1)`$), normal vector $`(1,1)`$.
