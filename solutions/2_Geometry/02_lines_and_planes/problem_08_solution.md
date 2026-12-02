@@ -1,34 +1,41 @@
-# Exercise 8. Linear Combination and Checking the Result
+# Exercise 8. Intersection Point of a Line and a Plane
 
 ## Question
 
-Check whether $`w=(5,1)`$ can be written as
+Find the intersection point of
 
 ```math
-w=au+bv,
+(x,y,z)=(1,0,2)+t(1,2,-1)
 ```
 
-where $`u=(1,1)`$ and $`v=(2,-1)`$. If so, find $`a,b`$, reconstruct $`w`$ from them, and explain the geometric meaning of the existence of such coefficients.
+with the plane $`x+y+z=4`$. Check the result by substituting it into both descriptions.
 
 ## Solution
 
-**Mechanism:** compare coordinates of $`w=au+bv`$:
+**Mechanism.** Substitute the parametric coordinates $`(1+t,\ 2t,\ 2-t)`$ into the plane equation:
 
 ```math
-\begin{cases}
-a+2b=5\\
-a-b=1
-\end{cases}
+(1+t)+2t+(2-t)=4\ \Longrightarrow\ 3+2t=4\ \Longrightarrow\ t=\tfrac12.
 ```
 
-Subtract the second equation from the first: $`3b=4`$, so $`b=\tfrac43`$. Then $`a=1+b=\tfrac73`$.
+(Here $`v\cdot n=1+2-1=2\ne0`$, so there is exactly one intersection point.)
 
-**Check (reconstruction):**
+**The point:**
 
 ```math
-\tfrac73(1,1)+\tfrac43(2,-1)=\left(\tfrac73+\tfrac83,\ \tfrac73-\tfrac43\right)=(5,1)=w \checkmark
+\left(1+\tfrac12,\ 2\cdot\tfrac12,\ 2-\tfrac12\right)=\left(\tfrac32,\ 1,\ \tfrac32\right).
 ```
 
-**Geometric meaning:** $`u`$ and $`v`$ are not parallel (indeed $`\det\begin{pmatrix}1&2\\1&-1\end{pmatrix}=-3\neq0`$), so they point in two different directions and form a basis of $`\mathbb R^2`$. Moving $`a`$ units along $`u`$ and then $`b`$ units along $`v`$ reaches any point of the plane, in particular the tip of $`w`$. The coefficients $`a,b`$ are the coordinates of $`w`$ in the (oblique) coordinate system given by $`u`$ and $`v`$.
+**Check in the plane:**
 
-**Answer:** yes, $`w=\tfrac73\,u+\tfrac43\,v`$.
+```math
+\tfrac32+1+\tfrac32=4\ \checkmark
+```
+
+**Check on the line** (with $`t=\tfrac12`$):
+
+```math
+(1,0,2)+\tfrac12(1,2,-1)=\left(\tfrac32,1,\tfrac32\right)\ \checkmark
+```
+
+**Answer:** $`\left(\tfrac32,\,1,\,\tfrac32\right)`$.
