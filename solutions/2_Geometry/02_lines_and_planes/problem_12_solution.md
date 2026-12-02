@@ -1,32 +1,39 @@
-# Exercise 12. A Normal Vector to a Plane
+# Exercise 12. Intersection Line of Two Planes
 
 ## Question
 
-Given $`A=(1,0,2)`$, $`B=(2,1,0)`$, and $`C=(0,3,1)`$. Construct two vectors lying in the plane, find a vector perpendicular to both, and check the perpendicularity using dot products.
+Find a parametric equation of the line that is the intersection of
+
+```math
+x+y+z=3,\qquad x-y+z=1.
+```
+
+Find its direction vector in two ways: from the system of equations and from the cross product of the normal vectors. Compare the results.
 
 ## Solution
 
-**Vectors in the plane:**
+**Method 1: solve the system.** Subtracting the second equation from the first gives $`2y=2`$, so $`y=1`$. Then $`x+z=2`$. Choose $`x=t`$ as the free parameter, so $`z=2-t`$:
 
 ```math
-\overrightarrow{AB}=(2-1,\,1-0,\,0-2)=(1,1,-2),\qquad
-\overrightarrow{AC}=(0-1,\,3-0,\,1-2)=(-1,3,-1)
+(x,y,z)=(t,\ 1,\ 2-t)=(0,1,2)+t\,(1,0,-1).
 ```
 
-**Normal vector** (cross product):
+Direction vector from the system: $`(1,0,-1)`$.
+
+**Method 2: cross product of the normals.** $`n_1=(1,1,1)`$, $`n_2=(1,-1,1)`$:
 
 ```math
-n=\overrightarrow{AB}\times\overrightarrow{AC}
-=\big(1\cdot(-1)-(-2)\cdot3,\ (-2)(-1)-1\cdot(-1),\ 1\cdot3-1\cdot(-1)\big)=(5,3,4)
+n_1\times n_2=\big(1\cdot1-1\cdot(-1),\ 1\cdot1-1\cdot1,\ 1\cdot(-1)-1\cdot1\big)=(2,0,-2)=2\,(1,0,-1).
 ```
 
-**Check:**
+The intersection line lies in both planes, so its direction is perpendicular to both normals, and that is exactly what the cross product produces.
+
+**Comparison.** Both methods give the same direction up to the scalar factor $`2`$ (a nonzero multiple describes the same direction).
+
+**Check.** A point on the line: $`(t,1,2-t)`$.
 
 ```math
-n\cdot\overrightarrow{AB}=5+3-8=0 \checkmark,\qquad
-n\cdot\overrightarrow{AC}=-5+9-4=0 \checkmark
+t+1+2-t=3\ \checkmark,\qquad t-1+2-t=1\ \checkmark
 ```
 
-**Interpretation:** $`\overrightarrow{AB}`$ and $`\overrightarrow{AC}`$ are not parallel, so they span the plane, and $`n`$ perpendicular to both is perpendicular to every vector in the plane. The plane through $`A`$ is therefore $`5(x-1)+3y+4(z-2)=0`$, i.e. $`5x+3y+4z=13`$ (check: $`B`$ gives $`10+3+0=13`$, $`C`$ gives $`0+9+4=13`$).
-
-**Answer:** $`n=(5,3,4)`$ (any nonzero multiple also works).
+**Answer:** $`(x,y,z)=(0,1,2)+t(1,0,-1)`$.
