@@ -33,7 +33,7 @@ The values increase and settle near $`2.718`$.
 
 Both one-sided sequences of values approach $`5`$, although $`f(0)`$ is not defined.
 
-![Sequence and function](images/ex15.png)
+![Sequence and function](15.png)
 
 **Comparison with the analytical results.** The numerical and graphical picture agrees with $`e`$ and $`5`$ obtained earlier by exact arguments (monotonicity and boundedness for the sequence, reduction to $`\frac{\sin u}{u}\to1`$ for the function).
 
