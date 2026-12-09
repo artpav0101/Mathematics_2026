@@ -44,6 +44,6 @@ Divide by $`36`$:
 
 In the completed-square form, the left-hand side equals $`4(x-2)^2+9(y+1)^2-36`$. At the center both squares vanish, so its value is exactly $`-36`$ $`\checkmark`$. The value $`-36`$ is negative, which agrees with the center lying inside the ellipse (inside, the expression $`4(x-2)^2+9(y+1)^2`$ is smaller than $`36`$).
 
-![Shifted ellipse](images/ex06.png)
+![Shifted ellipse](6.png)
 
 **Answer:** $`\dfrac{(x-2)^2}{9}+\dfrac{(y+1)^2}{4}=1`$, center $`(2,-1)`$, semiaxes $`3`$ and $`2`$.
